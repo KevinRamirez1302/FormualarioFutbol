@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
+import mazitoImg from './assets/mazito.png';
+import mazitoVideo from './assets/mazitoVideo.mp4';
 import './App.css';
 
 const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
@@ -23,6 +25,7 @@ function App() {
   const [enviando, setEnviando] = useState(false);
   const [mensaje, setMensaje] = useState('');
   const [error, setError] = useState('');
+  const [videoAbierto, setVideoAbierto] = useState(false);
 
   const handleChange = (
     event: ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -60,68 +63,150 @@ function App() {
   };
 
   return (
-    <main id="center">
-      <h1>Registro de partido</h1>
-      <form className="formulario" onSubmit={handleSubmit}>
-        <label className="campo">
-          <span>Nombre</span>
-          <input
-            type="text"
-            name="nombre"
-            value={formulario.nombre}
-            onChange={handleChange}
-            required
-          />
-        </label>
-        <label className="campo">
-          <span>Apellido</span>
-          <input
-            type="text"
-            name="apellido"
-            value={formulario.apellido}
-            onChange={handleChange}
-            required
-          />
-        </label>
-        <label className="campo">
-          <span>Clase</span>
-          <select
-            name="clase"
-            value={formulario.clase}
-            onChange={handleChange}
-            required
+    <div className="pagina">
+      <section className="tarjeta">
+        <p className="etiqueta">
+          <span className="etiqueta-linea" aria-hidden="true" />
+          Inscripción
+        </p>
+
+        <h2 className="tarjeta-titulo">Registro de partido</h2>
+        <p className="tarjeta-subtitulo">
+          Completa tus datos para apuntarte al encuentro.
+        </p>
+
+        <hr className="divisor" />
+
+        <form className="formulario" onSubmit={handleSubmit}>
+          <div className="fila">
+            <label className="campo">
+              <span>Nombre</span>
+              <input
+                type="text"
+                name="nombre"
+                value={formulario.nombre}
+                onChange={handleChange}
+                placeholder="Tu nombre"
+                required
+              />
+            </label>
+            <label className="campo">
+              <span>Apellido</span>
+              <input
+                type="text"
+                name="apellido"
+                value={formulario.apellido}
+                onChange={handleChange}
+                placeholder="Tu apellido"
+                required
+              />
+            </label>
+          </div>
+
+          <label className="campo">
+            <span>Clase</span>
+            <select
+              name="clase"
+              value={formulario.clase}
+              onChange={handleChange}
+              required
+            >
+              <option value="">Selecciona una clase</option>
+              <option value="1ro FPBI">1ro FPBI</option>
+              <option value="2do FPBI">2do FPBI</option>
+              <option value="1ro SMR">1ro SMR</option>
+              <option value="2do SMR">2do SMR</option>
+              <option value="1ro DAM">1ro DAM</option>
+              <option value="2do DAM">2do DAM</option>
+            </select>
+          </label>
+
+          <label className="campo">
+            <span>Nivel</span>
+            <select
+              name="jugador"
+              value={formulario.jugador}
+              onChange={handleChange}
+              required
+            >
+              <option value="">Selecciona un nivel</option>
+              <option value="Ninguna">Ninguna</option>
+              <option value="Poca">Poca</option>
+              <option value="Guti">Guti</option>
+              <option value="Messi">Messi</option>
+            </select>
+          </label>
+
+          <button type="submit" className="btn-guardar" disabled={enviando}>
+            {enviando ? 'Guardando...' : 'Guardar inscripción'}
+            <span className="flecha" aria-hidden="true">
+              →
+            </span>
+          </button>
+
+          {mensaje && <p className="mensaje ok">{mensaje}</p>}
+          {error && <p className="mensaje error">{error}</p>}
+
+          <p className="nota">
+            Los datos no se envían ni se guardan al recargar.
+          </p>
+        </form>
+      </section>
+
+      <section className="panel">
+        <div className="panel-contenido">
+          <span className="insignia">
+            <span className="insignia-punto" />
+            Fútbol escolar
+          </span>
+
+          <h1 className="titulo">
+            <span className="titulo-claro">Salta a</span>
+            <span className="titulo-naranja">La cancha</span>
+          </h1>
+
+          <p className="panel-texto">
+            Apúntate al partido y juega con tus compañeros.
+          </p>
+
+          <button
+            type="button"
+            className="btn-video"
+            onClick={() => setVideoAbierto(true)}
           >
-            <option value="">Selecciona una clase</option>
-            <option value="1ro FPBI">1ro FPBI</option>
-            <option value="2do FPBI">2do FPBI</option>
-            <option value="1ro SMR">1ro SMR</option>
-            <option value="2do SMR">2do SMR</option>
-            <option value="1ro DAM">1ro DAM</option>
-            <option value="2do DAM">2do DAM</option>
-          </select>
-        </label>
-        <label className="campo">
-          <span>Nivel</span>
-          <select
-            name="jugador"
-            value={formulario.jugador}
-            onChange={handleChange}
-            required
+            <span className="btn-video-icono" aria-hidden="true">
+              ▶
+            </span>
+            Ver vídeo de la mascota
+          </button>
+        </div>
+
+        <img
+          src={mazitoImg}
+          alt="Mazito, la mascota del fútbol escolar"
+          className="mascota"
+        />
+      </section>
+
+      {videoAbierto && (
+        <div className="modal" onClick={() => setVideoAbierto(false)}>
+          <div
+            className="modal-contenido"
+            onClick={(event) => event.stopPropagation()}
           >
-            <option value="">Selecciona un nivel</option>
-            <option value="Ninguna">Ninguna</option>
-            <option value="Poca">Poca</option>
-            <option value="Guti">Guti</option>
-            <option value="Messi">Messi</option>
-          </select>
-        </label>
-        <button type="submit" disabled={enviando}>
-          {enviando ? 'Guardando...' : 'Guardar'}
-        </button>
-        {mensaje && <p className="mensaje ok">{mensaje}</p>}
-        {error && <p className="mensaje error">{error}</p>}
-      </form>
-    </main>
+            <button
+              type="button"
+              className="modal-cerrar"
+              onClick={() => setVideoAbierto(false)}
+              aria-label="Cerrar vídeo"
+            >
+              ✕
+            </button>
+            <video src={mazitoVideo} controls autoPlay />
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
