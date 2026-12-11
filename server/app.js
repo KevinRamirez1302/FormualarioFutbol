@@ -15,6 +15,23 @@ const origenes = process.env.CORS_ORIGIN?.split(',')
   .map((origen) => origen.trim())
   .filter(Boolean);
 
+const opcionesCors = {
+  origin: (origin, callback) => {
+    // Sin cabecera Origin (curl, health checks, mismo origen): permitir.
+    if (!origin) return callback(null, true);
+    // Si no se configuró CORS_ORIGIN, permitir cualquier origen.
+    if (!origenes?.length) return callback(null, true);
+    // Orígenes configurados explícitamente.
+    if (origenes.includes(origin)) return callback(null, true);
+    // Permitir despliegues de Vercel y desarrollo local aunque falte la env.
+    if (/^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) {
+      return callback(null, true);
+    }
+    if (/^http:\/\/localhost:\d+$/i.test(origin)) return callback(null, true);
+    return callback(null, false);
+  },
+};
+
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false },
@@ -22,7 +39,7 @@ const pool = new Pool({
   idleTimeoutMillis: 10000,
 });
 
-app.use(cors(origenes?.length ? { origin: origenes } : {}));
+app.use(cors(opcionesCors));
 app.use(express.json());
 
 async function crearTabla() {
