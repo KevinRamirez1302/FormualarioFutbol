@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import mazitoImg from './assets/mazito.png';
 import mazitoVideo from './assets/mazitoVideo.mp4';
@@ -26,6 +26,8 @@ function App() {
   const [mensaje, setMensaje] = useState('');
   const [error, setError] = useState('');
   const [videoAbierto, setVideoAbierto] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const ultimoTiempo = useRef(0);
 
   const handleChange = (
     event: ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -39,6 +41,10 @@ function App() {
     setEnviando(true);
     setMensaje('');
     setError('');
+
+    // Reproduce el vídeo de la mascota en cuanto se envía el formulario.
+    ultimoTiempo.current = 0;
+    setVideoAbierto(true);
 
     try {
       const respuesta = await fetch(`${API_URL}/api/registros`, {
@@ -146,39 +152,25 @@ function App() {
 
           {mensaje && <p className="mensaje ok">{mensaje}</p>}
           {error && <p className="mensaje error">{error}</p>}
-
-          <p className="nota">
-            Los datos no se envían ni se guardan al recargar.
-          </p>
         </form>
       </section>
 
       <section className="panel">
         <div className="panel-contenido">
-          <span className="insignia">
-            <span className="insignia-punto" />
-            Fútbol escolar
-          </span>
-
           <h1 className="titulo">
             <span className="titulo-claro">Salta a</span>
             <span className="titulo-naranja">La cancha</span>
           </h1>
 
           <p className="panel-texto">
-            Apúntate al partido y juega con tus compañeros.
+            El partido más esperado del curso ya está aquí estudiantes y
+            profesores compartimos cancha en un amistoso lleno de buen rollo,
+            compañerismo y fútbol. Será una jornada para jugar en equipo,
+            aprender unos de otros y demostrar que el deporte nos une dentro y
+            fuera del aula. No importa tu nivel; lo importante es participar,
+            divertirse y disfrutar del partido. ¡Anímate, demuestra tu talento y
+            súmate al equipo!
           </p>
-
-          <button
-            type="button"
-            className="btn-video"
-            onClick={() => setVideoAbierto(true)}
-          >
-            <span className="btn-video-icono" aria-hidden="true">
-              ▶
-            </span>
-            Ver vídeo de la mascota
-          </button>
         </div>
 
         <img
@@ -189,21 +181,43 @@ function App() {
       </section>
 
       {videoAbierto && (
-        <div className="modal" onClick={() => setVideoAbierto(false)}>
-          <div
-            className="modal-contenido"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="modal-cerrar"
-              onClick={() => setVideoAbierto(false)}
-              aria-label="Cerrar vídeo"
-            >
-              ✕
-            </button>
-            <video src={mazitoVideo} controls autoPlay />
-          </div>
+        <div className="modal-video" role="dialog" aria-modal="true">
+          <video
+            ref={videoRef}
+            className="video-mascota"
+            src={mazitoVideo}
+            autoPlay
+            playsInline
+            disablePictureInPicture
+            disableRemotePlayback
+            onEnded={() => setVideoAbierto(false)}
+            onLoadedMetadata={(event) => {
+              void event.currentTarget.play().catch(() => {});
+            }}
+            onPause={() => {
+              const video = videoRef.current;
+              if (video && !video.ended) {
+                void video.play().catch(() => {});
+              }
+            }}
+            onTimeUpdate={() => {
+              const video = videoRef.current;
+              if (video) {
+                ultimoTiempo.current = video.currentTime;
+              }
+            }}
+            onSeeking={() => {
+              const video = videoRef.current;
+              if (
+                video &&
+                !video.ended &&
+                Math.abs(video.currentTime - ultimoTiempo.current) > 0.5
+              ) {
+                video.currentTime = ultimoTiempo.current;
+              }
+            }}
+            onContextMenu={(event) => event.preventDefault()}
+          />
         </div>
       )}
     </div>

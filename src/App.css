@@ -27,7 +27,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 28px;
-  padding: 44px 44px 40px;
+  padding: 44px 44px 12px;
   min-height: 640px;
   display: flex;
   flex-direction: column;
@@ -53,33 +53,10 @@
   flex: 1;
 }
 
-.insignia {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
-  border: 1px solid rgba(244, 131, 61, 0.55);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #f9f5ed;
-}
-
-.insignia-punto {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--naranja);
-}
-
 .titulo {
   display: flex;
   flex-direction: column;
-  margin: 26px 0 0;
+  margin: 0;
   font-family: 'Archivo', var(--heading);
   font-weight: 900;
   font-size: clamp(46px, 5.6vw, 82px);
@@ -98,54 +75,23 @@
 
 .panel-texto {
   margin: 22px 0 0;
-  max-width: 300px;
+  max-width: 520px;
   color: #c9d2e3;
   font-size: 17px;
   line-height: 1.55;
-}
-
-.btn-video {
-  margin-top: auto;
-  align-self: flex-start;
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 24px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #f9f5ed;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, transform 0.15s;
-  backdrop-filter: blur(4px);
-}
-
-.btn-video:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.6);
-  transform: translateY(-2px);
-}
-
-.btn-video-icono {
-  font-size: 11px;
-  color: var(--naranja);
+  text-shadow: 0 1px 6px rgba(10, 20, 40, 0.35);
 }
 
 .mascota {
-  position: absolute;
-  right: 4%;
-  bottom: -4px;
+  position: relative;
   z-index: 1;
-  width: min(62%, 420px);
+  align-self: center;
+  margin-top: 14px;
+  width: min(64%, 360px);
   height: auto;
   object-fit: contain;
   pointer-events: none;
-  filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.4));
+  filter: drop-shadow(0 26px 42px rgba(0, 0, 0, 0.4));
 }
 
 /* ===== Tarjeta blanca (formulario) ===== */
@@ -324,62 +270,28 @@
   border: 1px solid #fecaca;
 }
 
-.nota {
-  margin: 2px 0 0;
-  text-align: center;
-  font-size: 13.5px;
-  color: var(--gris-claro);
-}
-
-/* ===== Modal del vídeo ===== */
-.modal {
+/* ===== Vídeo de la mascota ===== */
+.modal-video {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 60;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  background: rgba(15, 23, 42, 0.78);
-  backdrop-filter: blur(4px);
+  padding: 10px;
+  background: rgba(12, 18, 38, 0.92);
+  backdrop-filter: blur(6px);
 }
 
-.modal-contenido {
-  position: relative;
-  width: min(860px, 100%);
-  border-radius: 18px;
-  overflow: hidden;
+.video-mascota {
+  width: min(1280px, 97vw);
+  max-height: 94vh;
+  object-fit: contain;
+  border-radius: 14px;
   background: #000;
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.75);
-}
-
-.modal-contenido video {
-  display: block;
-  width: 100%;
-  max-height: 80vh;
-}
-
-.modal-cerrar {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 2;
-  width: 38px;
-  height: 38px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: #111;
-  font-size: 15px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.modal-cerrar:hover {
-  background: #fff;
+  box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.85);
+  outline: none;
+  pointer-events: none;
 }
 
 /* ===== Responsive ===== */
