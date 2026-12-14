@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <title>Registro de partido | Fútbol escolar</title>
+  </head>
+  <body>
+    <div class="pagina">
+      <section class="tarjeta">
+        <p class="etiqueta">
+          <span class="etiqueta-linea" aria-hidden="true"></span>
+          Inscripción
+        </p>
+
+        <h2 class="tarjeta-titulo">Registro de partido</h2>
+        <p class="tarjeta-subtitulo">
+          Completa tus datos para apuntarte al encuentro.
+        </p>
+
+        <hr class="divisor" />
+
+        <form class="formulario" id="formulario">
+          <div class="fila">
+            <label class="campo">
+              <span>Nombre</span>
+              <input type="text" name="nombre" placeholder="Tu nombre" maxlength="100" required />
+            </label>
+            <label class="campo">
+              <span>Apellido</span>
+              <input type="text" name="apellido" placeholder="Tu apellido" maxlength="100" required />
+            </label>
+          </div>
+
+          <label class="campo">
+            <span>Clase</span>
+            <select name="clase" required>
+              <option value="">Selecciona una clase</option>
+              <option value="1º FPBI">1º FPBI</option>
+              <option value="2º FPBI">2º FPBI</option>
+              <option value="1º SMR">1º SMR</option>
+              <option value="2º SMR">2º SMR</option>
+              <option value="1º DAM">1º DAM</option>
+              <option value="2º DAM">2º DAM</option>
+              <option value="Profesor">Profesor</option>
+            </select>
+          </label>
+
+          <label class="campo">
+            <span>Experiencia futbolística</span>
+            <select name="jugador" required>
+              <option value="">Selecciona tu experiencia</option>
+              <option value="Ninguna">Ninguna</option>
+              <option value="Baja">Baja</option>
+              <option value="Media">Media</option>
+              <option value="Federado">Federado</option>
+              <option value="La Cabra">La Cabra</option>
+            </select>
+          </label>
+
+          <button type="submit" class="btn-guardar" id="btn-guardar">
+            <span id="btn-texto">Guardar inscripción</span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </button>
+
+          <p class="mensaje" id="mensaje" role="status" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-contenido">
+          <h1 class="titulo">
+            <span class="titulo-claro">Salta a</span>
+            <span class="titulo-naranja">La cancha</span>
+          </h1>
+
+          <p class="panel-texto">
+            El partido más esperado del curso ya está aquí estudiantes y
+            profesores compartimos cancha en un amistoso lleno de buen rollo,
+            compañerismo y fútbol. Será una jornada para jugar en equipo,
+            aprender unos de otros y demostrar que el deporte nos une dentro y
+            fuera del aula. No importa tu nivel; lo importante es participar,
+            divertirse y disfrutar del partido. ¡Anímate, demuestra tu talento y
+            súmate al equipo!
+          </p>
+        </div>
+
+        <img
+          src="/mazito.png"
+          alt="Mazito, la mascota del fútbol escolar"
+          class="mascota"
+        />
+      </section>
+    </div>
+
+    <!-- Vídeo de Mazito: se abre al enviar el formulario (ver /app.js) -->
+    <div class="modal-video" id="modal-video" role="dialog" aria-modal="true" hidden>
+      <video
+        id="video-mascota"
+        class="video-mascota"
+        src="/mazitoVideo.mp4"
+        preload="auto"
+        playsinline
+        disablepictureinpicture
+        disableremoteplayback
+      ></video>
+      <!-- VERSIÓN DE PRUEBAS: botón para saltar el vídeo.
+           En la versión final, borra este botón (o déjalo: app.js lo mantiene oculto). -->
+      <button type="button" class="btn-saltar" id="btn-saltar" hidden>Saltar vídeo ✕</button>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
